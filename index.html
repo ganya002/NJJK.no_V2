@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NJJK – Norsk Judo og Jiu-jitsu Klubb</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-dark: #960C22;
+    --red-glow: rgba(200,16,46,0.18);
+    --black: #0A0A0A;
+    --surface: #111111;
+    --surface2: #191919;
+    --surface3: #222222;
+    --border: rgba(255,255,255,0.07);
+    --text: #E8E4DC;
+    --text-muted: #8A847A;
+    --text-dim: #5A5450;
+    --gold: #C9A84C;
+    --white: #FAFAF8;
+    --font-display: 'Shippori Mincho', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 2px;
+    --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+  /* ── SELECTION ── */
+  ::selection { background: var(--red); color: white; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 38px; height: 38px;
+    border: 2px solid var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 14px; font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.05em;
+    position: relative;
+    transition: var(--transition);
+  }
+  .nav-logo-mark::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(200,16,46,0.3);
+  }
+  .nav-logo:hover .nav-logo-mark { background: var(--red); color: white; }
+  .nav-logo-text {
+    display: flex; flex-direction: column;
+    line-height: 1.1;
+  }
+  .nav-logo-text strong {
+    font-family: var(--font-display);
+    font-size: 15px; font-weight: 700;
+    color: var(--white); letter-spacing: 0.08em;
+  }
+  .nav-logo-text span {
+    font-size: 10px; font-weight: 400;
+    color: var(--text-muted); letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--red);
+    color: white !important;
+    padding: 9px 22px !important;
+    border-radius: var(--radius);
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--red-dark) !important; }
+  .nav-cta::after { display: none !important; }
+  .hamburger {
+    display: none; background: none; border: none;
+    cursor: pointer; flex-direction: column; gap: 5px; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--text); border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 0 48px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 70% 50%, rgba(200,16,46,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 50% at 90% 80%, rgba(200,16,46,0.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+    opacity: 0.4;
+  }
+  .hero-kanji {
+    position: absolute; right: 48px; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: clamp(180px, 22vw, 340px);
+    font-weight: 800;
+    color: rgba(200,16,46,0.06);
+    line-height: 1;
+    user-select: none;
+    letter-spacing: -0.02em;
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(-52%) translateX(-8px); }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 700px;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--red); font-weight: 500;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block; width: 28px; height: 1px;
+    background: var(--red);
+  }
+  .hero-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--red);
+  }
+  .hero-sub {
+    font-family: var(--font-display);
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    letter-spacing: 0.04em;
+    animation: fadeUp 0.8s 0.18s ease both;
+  }
+  .hero-desc {
+    font-size: 16px; font-weight: 300;
+    color: var(--text-muted);
+    max-width: 520px; margin-bottom: 44px;
+    line-height: 1.8;
+    animation: fadeUp 0.8s 0.26s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.34s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--red);
+    color: white; text-decoration: none;
+    padding: 14px 30px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: var(--radius);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text); text-decoration: none;
+    padding: 14px 30px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: var(--radius);
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--red); color: var(--red);
+    transform: translateY(-2px);
+  }
+  .hero-stats {
+    position: absolute; bottom: 48px; left: 48px; right: 48px;
+    display: flex; gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(17,17,17,0.6);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .stat-item {
+    flex: 1; padding: 20px 28px;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 32px; font-weight: 700;
+    color: var(--white); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-num em { color: var(--red); font-style: normal; }
+  .stat-label {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-dim); font-weight: 400;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 120px 48px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--red); font-weight: 500; margin-bottom: 20px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--red);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .lead {
+    font-size: 17px; color: var(--text-muted);
+    max-width: 560px; line-height: 1.8;
+    font-weight: 300;
+  }
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, var(--red) 0%, var(--border) 40%, transparent 100%);
+    margin: 0;
+  }
+
+  /* ── OM OSS ── */
+  #om-oss { background: var(--surface); }
+  .om-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .om-text p {
+    color: var(--text-muted); font-size: 16px;
+    line-height: 1.85; margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .om-values {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-top: 36px;
+  }
+  .value-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-size: 13px; font-weight: 500;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s;
+  }
+  .value-chip:hover { border-color: var(--red); }
+  .value-chip .dot {
+    width: 6px; height: 6px;
+    background: var(--red); border-radius: 50%; flex-shrink: 0;
+  }
+  .om-visual {
+    position: relative;
+  }
+  .achievement-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 12px;
+    display: flex; align-items: flex-start; gap: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .achievement-card:hover { border-color: rgba(200,16,46,0.4); transform: translateX(4px); }
+  .achievement-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--red-glow);
+    border: 1px solid rgba(200,16,46,0.25);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .achievement-text strong {
+    display: block; font-size: 14px; font-weight: 600;
+    color: var(--white); margin-bottom: 4px;
+  }
+  .achievement-text span { font-size: 13px; color: var(--text-muted); }
+
+  /* ── AKTIVITETER ── */
+  #aktiviteter { background: var(--black); }
+  .aktiviteter-header { max-width: 1200px; margin: 0 auto 60px; }
+  .activities-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; max-width: 1200px; margin: 0 auto;
+  }
+  .activity-card {
+    background: var(--surface);
+    padding: 40px 36px;
+    position: relative; overflow: hidden;
+    cursor: default;
+    transition: var(--transition);
+  }
+  .activity-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--red);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .activity-card:hover { background: var(--surface2); }
+  .activity-card:hover::before { transform: scaleX(1); }
+  .activity-num {
+    font-family: var(--font-display);
+    font-size: 64px; font-weight: 800;
+    color: rgba(200,16,46,0.12);
+    line-height: 1;
+    position: absolute; top: 24px; right: 28px;
+    transition: color 0.3s;
+  }
+  .activity-card:hover .activity-num { color: rgba(200,16,46,0.2); }
+  .activity-icon { font-size: 28px; margin-bottom: 20px; }
+  .activity-name {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 700;
+    color: var(--white); margin-bottom: 10px;
+  }
+  .activity-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+  .activity-badge {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--red); font-weight: 500;
+    border: 1px solid rgba(200,16,46,0.3);
+    padding: 4px 10px; border-radius: var(--radius);
+  }
+
+  /* ── TRENINGSTIDER ── */
+  #treningstider { background: var(--surface); }
+  .treningstider-inner { max-width: 1200px; margin: 0 auto; }
+  .tt-header { margin-bottom: 48px; }
+  .tt-tabs {
+    display: flex; gap: 4px; margin-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tt-tab {
+    padding: 12px 24px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-muted);
+    background: none; border: none; cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tt-tab.active { color: var(--white); border-bottom-color: var(--red); }
+  .tt-tab:hover { color: var(--text); }
+  .tt-panel { display: none; }
+  .tt-panel.active { display: block; }
+  .tt-table {
+    width: 100%; border-collapse: collapse;
+  }
+  .tt-table th {
+    text-align: left; padding: 10px 16px;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-dim); font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+  .tt-table td {
+    padding: 14px 16px;
+    font-size: 14px; color: var(--text-muted);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+  }
+  .tt-table tr:hover td { background: rgba(255,255,255,0.02); color: var(--text); }
+  .tt-table td:first-child { color: var(--text); font-weight: 400; }
+  .tt-group-header td {
+    background: var(--surface2) !important;
+    color: var(--red) !important;
+    font-size: 11px !important; font-weight: 600 !important;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 10px 16px !important;
+    border-top: 1px solid var(--border) !important;
+  }
+  .day-badge {
+    display: inline-block;
+    background: var(--surface3);
+    color: var(--text-muted);
+    font-size: 11px; padding: 2px 8px;
+    border-radius: var(--radius); margin: 2px 2px 2px 0;
+  }
+
+  /* ── PRISER ── */
+  #priser { background: var(--black); }
+  .priser-inner { max-width: 1200px; margin: 0 auto; }
+  .price-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin-top: 48px;
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .price-card:hover { border-color: rgba(200,16,46,0.4); transform: translateY(-4px); }
+  .price-card.featured {
+    border-color: var(--red);
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(200,16,46,0.06) 100%);
+  }
+  .price-featured-tag {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--red); color: white;
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: var(--radius);
+    font-weight: 600;
+  }
+  .price-category {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--red); font-weight: 500; margin-bottom: 12px;
+  }
+  .price-name {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 700;
+    color: var(--white); margin-bottom: 8px; line-height: 1.2;
+  }
+  .price-who { font-size: 12px; color: var(--text-dim); margin-bottom: 24px; }
+  .price-amount {
+    display: flex; align-items: baseline; gap: 6px;
+    margin-bottom: 6px;
+  }
+  .price-num {
+    font-family: var(--font-display);
+    font-size: 42px; font-weight: 700;
+    color: var(--white);
+  }
+  .price-unit { font-size: 13px; color: var(--text-dim); }
+  .price-rabatt {
+    font-size: 12px; color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+  .price-rabatt strong { color: var(--gold); }
+  .price-divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .price-note { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  .membership-box {
+    margin-top: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    padding: 28px 32px;
+    display: flex; align-items: center; gap: 32px;
+    flex-wrap: wrap;
+  }
+  .membership-box p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+  .membership-box strong { color: var(--white); }
+
+  /* ── KONTAKT ── */
+  #kontakt { background: var(--surface); }
+  .kontakt-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .kontakt-info-item {
+    display: flex; gap: 18px; align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .kontakt-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .kontakt-info-item strong {
+    display: block; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-dim); font-weight: 500; margin-bottom: 4px;
+  }
+  .kontakt-info-item a, .kontakt-info-item p {
+    font-size: 15px; color: var(--text);
+    text-decoration: none;
+  }
+  .kontakt-info-item a:hover { color: var(--red); }
+  .kontakt-map-placeholder {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    color: var(--text-dim); font-size: 14px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .kontakt-map-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(200,16,46,0.08) 0%, transparent 70%);
+  }
+  .kontakt-map-placeholder:hover { border-color: rgba(200,16,46,0.4); }
+  .kontakt-map-placeholder span { font-size: 36px; }
+  .kontakt-map-placeholder p { color: var(--text-muted); font-size: 13px; }
+  .social-row {
+    display: flex; gap: 12px; margin-top: 32px;
+  }
+  .social-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-muted); text-decoration: none;
+    padding: 10px 18px; font-size: 13px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+  }
+  .social-btn:hover { border-color: var(--red); color: var(--red); }
+  .bli-medlem-box {
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+    padding: 36px; border-radius: var(--radius);
+    margin-top: 36px;
+  }
+  .bli-medlem-box h3 {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 700;
+    color: white; margin-bottom: 12px;
+  }
+  .bli-medlem-box p {
+    font-size: 15px; color: rgba(255,255,255,0.75);
+    margin-bottom: 24px; line-height: 1.7;
+  }
+  .btn-white {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; color: var(--red);
+    text-decoration: none; padding: 12px 26px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    border-radius: var(--radius);
+    transition: transform 0.2s;
+  }
+  .btn-white:hover { transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060606;
+    border-top: 1px solid var(--border);
+    padding: 48px 48px 32px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand p {
+    font-size: 14px; color: var(--text-dim);
+    margin-top: 16px; line-height: 1.7; max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-dim); font-weight: 500; margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 14px; color: var(--text-muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--red); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border); padding-top: 24px;
+    font-size: 12px; color: var(--text-dim);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    #hero { padding: 0 24px; padding-top: 72px; }
+    .hero-kanji { right: -40px; opacity: 0.5; }
+    .hero-stats { display: none; }
+    section { padding: 80px 24px; }
+    .om-grid { grid-template-columns: 1fr; gap: 48px; }
+    .activities-grid { grid-template-columns: 1fr 1fr; }
+    .price-grid { grid-template-columns: 1fr 1fr; }
+    .kontakt-inner { grid-template-columns: 1fr; gap: 48px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    footer { padding: 40px 24px 24px; }
+  }
+  @media (max-width: 600px) {
+    .activities-grid { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .hero-h1 { font-size: 42px; }
+    .hero-actions { flex-direction: column; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-mark">柔</div>
+    <div class="nav-logo-text">
+      <strong>NJJK</strong>
+      <span>Siden 1960</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#om-oss">Om oss</a></li>
+    <li><a href="#aktiviteter">Aktiviteter</a></li>
+    <li><a href="#treningstider">Treningstider</a></li>
+    <li><a href="#priser">Priser</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="https://www.njjk.no/old/register/apply/application" class="nav-cta">Bli Medlem</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Meny">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-kanji" aria-hidden="true">柔</div>
+  <div class="hero-content">
+    <div class="hero-tag">Norges eldste judoklubb · Oslo</div>
+    <h1 class="hero-h1">Din<br>andre<br><em>familie.</em></h1>
+    <p class="hero-sub">Norsk Judo og Jiu-jitsu Klubb</p>
+    <p class="hero-desc">Vi tilbyr trening i judo, jiu-jitsu og brasiliansk jiu-jitsu for alle aldersgrupper — fra 3 år og oppover. Inkludering, utvikling og respekt er kjernen i alt vi gjør.</p>
+    <div class="hero-actions">
+      <a href="https://www.njjk.no/old/register/apply/application" class="btn-primary">Bli Medlem →</a>
+      <a href="#treningstider" class="btn-secondary">Se Treningstider</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">450<em>+</em></div>
+      <div class="stat-label">Aktive Medlemmer</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1960</div>
+      <div class="stat-label">Stiftet</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">35<em>+</em></div>
+      <div class="stat-label">Nasjonaliteter</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3<em>år</em></div>
+      <div class="stat-label">Laveste alder</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">350<em>m²</em></div>
+      <div class="stat-label">Dojo Haugerud</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OM OSS -->
+<section id="om-oss">
+  <div class="om-grid">
+    <div class="om-text">
+      <div class="section-label reveal">Om Klubben</div>
+      <h2 class="reveal reveal-delay-1">Norges eldste<br>og største<br>judoklubb.</h2>
+      <p class="reveal reveal-delay-2">Norsk Judo og Jiu-jitsu Klubb (NJJK) ble stiftet 12. oktober 1960 av Henrik Lundh — mannen som introduserte judo i Norge. Vi holder til på Haugerud i Oslo med en 350 m² stor dojo.</p>
+      <p class="reveal reveal-delay-2">NJJK er mer enn en treningstilbud — vi er et fellesskap. Med utøvere fra over 35 land representerer vi mangfoldet i Oslo, og vi jobber aktivt for at alle skal ha mulighet til å delta uavhengig av bakgrunn eller økonomi.</p>
+      <p class="reveal reveal-delay-2">I 2017 ble vi kåret til <strong style="color:var(--white)">Årets idrettslag i Oslo</strong> — en anerkjennelse av vår innsats for barn, ungdom og lokalmiljøet på Haugerud.</p>
+      <div class="om-values reveal reveal-delay-3">
+        <div class="value-chip"><span class="dot"></span> Inkludering</div>
+        <div class="value-chip"><span class="dot"></span> Utvikling</div>
+        <div class="value-chip"><span class="dot"></span> Respekt</div>
+        <div class="value-chip"><span class="dot"></span> Fellesskap</div>
+      </div>
+    </div>
+    <div class="om-visual reveal reveal-delay-2">
+      <div class="achievement-card">
+        <div class="achievement-icon">🏆</div>
+        <div class="achievement-text">
+          <strong>Årets idrettslag i Oslo 2017</strong>
+          <span>Utdelt av Oslo kommune ved prisseremonien i Rådhuset</span>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🥋</div>
+        <div class="achievement-text">
+          <strong>To OL-deltakelser</strong>
+          <span>NJJK har fostret utøvere til de olympiske leker</span>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🥇</div>
+        <div class="achievement-text">
+          <strong>Mange NM-titler og Kongepokaler</strong>
+          <span>Sterk sportslig tradisjon siden 1960-tallet</span>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🌍</div>
+        <div class="achievement-text">
+          <strong>35+ nasjonaliteter</strong>
+          <span>En av Oslos mest mangfoldige idrettsklubber</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AKTIVITETER -->
+<section id="aktiviteter">
+  <div class="aktiviteter-header reveal">
+    <div class="section-label">Aktiviteter</div>
+    <h2>Finn din<br>kampsport.</h2>
+    <p class="lead">Vi tilbyr et bredt utvalg av kampsporter og treningsprogram for alle aldre og nivåer.</p>
+  </div>
+  <div class="activities-grid">
+    <div class="activity-card reveal">
+      <div class="activity-num">01</div>
+      <div class="activity-icon">🥋</div>
+      <div class="activity-name">Judo</div>
+      <p class="activity-desc">Vår kjerneaktivitet siden 1960. Trening for alle nivåer — fra knøttejudo for 3-åringer til konkurransejudo for seniorer. Strukturert graderings­system med belt fra hvit til svart.</p>
+      <span class="activity-badge">Fra 3 år</span>
+    </div>
+    <div class="activity-card reveal reveal-delay-1">
+      <div class="activity-num">02</div>
+      <div class="activity-icon">🤼</div>
+      <div class="activity-name">Jiu-Jitsu</div>
+      <p class="activity-desc">Durewall Jiu-Jitsu med fokus på teknikk, selvforsvar og tradisjonell japansk kampkunst. Trening mandag og onsdag kveld.</p>
+      <span class="activity-badge">Alle aldre</span>
+    </div>
+    <div class="activity-card reveal reveal-delay-2">
+      <div class="activity-num">03</div>
+      <div class="activity-icon">💪</div>
+      <div class="activity-name">Brasiliansk Jiu-Jitsu</div>
+      <p class="activity-desc">BJJ for ungdom og voksne (14+). Gi-basert trening med erfarne trenere og open mat søndager for å trene fritt.</p>
+      <span class="activity-badge">Fra 14 år</span>
+    </div>
+    <div class="activity-card reveal reveal-delay-3">
+      <div class="activity-num">04</div>
+      <div class="activity-icon">👩</div>
+      <div class="activity-name">Selvforsvar – Kvinner</div>
+      <p class="activity-desc">Dedikert selvforsvarskurs for kvinner. Praktiske teknikker i trygge omgivelser med fokus på selvtillit og trygghet.</p>
+      <span class="activity-badge">Kvinner</span>
+    </div>
+    <div class="activity-card reveal">
+      <div class="activity-num">05</div>
+      <div class="activity-icon">♿</div>
+      <div class="activity-name">Paraidrett</div>
+      <p class="activity-desc">Judo og kampsport tilrettelagt for utøvere med funksjonsnedsettelse. Vi jobber for at alle skal ha mulighet til å delta.</p>
+      <span class="activity-badge">Tilrettelagt</span>
+    </div>
+    <div class="activity-card reveal reveal-delay-1">
+      <div class="activity-num">06</div>
+      <div class="activity-icon">🏋️</div>
+      <div class="activity-name">Crosstrening & Styrkerom</div>
+      <p class="activity-desc">Supplementærtrening for å støtte kampsportutøvelse. Styrkerom tilgjengelig for medlemmer.</p>
+      <span class="activity-badge">Tillegg</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRENINGSTIDER -->
+<section id="treningstider">
+  <div class="treningstider-inner">
+    <div class="tt-header">
+      <div class="section-label reveal">Vår 2026</div>
+      <h2 class="reveal reveal-delay-1">Treningstider.</h2>
+      <p class="lead reveal reveal-delay-2">Haugerud Skole, Tvetenveien 183, 0673 Oslo</p>
+    </div>
+    <div class="tt-tabs reveal">
+      <button class="tt-tab active" onclick="showTab('judo', this)">Judo</button>
+      <button class="tt-tab" onclick="showTab('bjj', this)">BJJ</button>
+      <button class="tt-tab" onclick="showTab('jj', this)">Jiu-Jitsu</button>
+    </div>
+
+    <!-- JUDO -->
+    <div id="tab-judo" class="tt-panel active reveal">
+      <table class="tt-table">
+        <thead>
+          <tr>
+            <th>Gruppe</th>
+            <th>Dag</th>
+            <th>Klokkeslett</th>
+            <th>Dojo</th>
+            <th>Trenere</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="tt-group-header"><td colspan="5">Knøttejudo</td></tr>
+          <tr>
+            <td>Knøttejudo (2022–2023)</td>
+            <td><span class="day-badge">Tirsdag</span></td>
+            <td>16:30–17:15</td><td>1</td>
+            <td>Birger Aune</td>
+          </tr>
+          <tr>
+            <td>Knøttejudo (2020–2021)</td>
+            <td><span class="day-badge">Tirsdag</span></td>
+            <td>17:30–18:15</td><td>1</td>
+            <td>Birger Aune</td>
+          </tr>
+          <tr class="tt-group-header"><td colspan="5">Nybegynnere & Grader</td></tr>
+          <tr>
+            <td>Nybegynner 7–14 år</td>
+            <td><span class="day-badge">Mandag</span><span class="day-badge">Onsdag</span></td>
+            <td>18:00–19:30</td><td>2</td>
+            <td>Jørn Terje Krekling, Lars Knoll</td>
+          </tr>
+          <tr>
+            <td>Gul belt</td>
+            <td><span class="day-badge">Mandag</span><span class="day-badge">Onsdag</span></td>
+            <td>18:00–19:30</td><td>2</td>
+            <td>Jørn Terje Krekling, Lars Knoll</td>
+          </tr>
+          <tr>
+            <td>Oransje lapp + Oransje</td>
+            <td><span class="day-badge">Tirsdag</span><span class="day-badge">Torsdag</span></td>
+            <td>17:30–19:00</td><td>2</td>
+            <td>Mathias Hansen</td>
+          </tr>
+          <tr class="tt-group-header"><td colspan="5">Teknikk & Konkurranse</td></tr>
+          <tr>
+            <td>Teknikk/Konkurranse barn</td>
+            <td><span class="day-badge">Tirsdag</span><span class="day-badge">Torsdag</span><span class="day-badge">Fredag</span></td>
+            <td>17:00–19:45</td><td>1</td>
+            <td>Chinchilla, Fournier, Kahlon</td>
+          </tr>
+          <tr>
+            <td>Teknikk/Konkurranse ungdom</td>
+            <td><span class="day-badge">Mandag</span><span class="day-badge">Onsdag</span><span class="day-badge">Fredag</span></td>
+            <td>17:00–18:45</td><td>1</td>
+            <td>Eilertsen, Bartolovic</td>
+          </tr>
+          <tr>
+            <td>Jentetrening 7–15 år</td>
+            <td><span class="day-badge">Fredag</span></td>
+            <td>18:30–20:00</td><td>1</td>
+            <td>May Linn Hystad, Sofia Larosi m.fl.</td>
+          </tr>
+          <tr class="tt-group-header"><td colspan="5">Junior & Senior</td></tr>
+          <tr>
+            <td>Junior/Senior – Avansert</td>
+            <td><span class="day-badge">Mandag</span><span class="day-badge">Onsdag</span></td>
+            <td>19:30–21:00</td><td>1</td>
+            <td>Röhrl, Hansen, Fournier, Krekling</td>
+          </tr>
+          <tr>
+            <td>Junior/Senior – Basic (15+)</td>
+            <td><span class="day-badge">Mandag</span><span class="day-badge">Onsdag</span></td>
+            <td>19:00–21:00</td><td>1/2</td>
+            <td>Birger Aune, Jihed Laabar</td>
+          </tr>
+          <tr>
+            <td>Lukket fellestrening (satsing)</td>
+            <td><span class="day-badge">Torsdag</span></td>
+            <td>19:00–20:30</td><td>1</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BJJ -->
+    <div id="tab-bjj" class="tt-panel">
+      <table class="tt-table">
+        <thead>
+          <tr>
+            <th>Gruppe</th><th>Dag</th><th>Klokkeslett</th><th>Trenere</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BJJ – Trening (14+)</td>
+            <td><span class="day-badge">Tirsdag</span><span class="day-badge">Torsdag</span></td>
+            <td>19:00–20:30</td>
+            <td>Alvaro Ribeiro</td>
+          </tr>
+          <tr>
+            <td>BJJ – Open mat</td>
+            <td><span class="day-badge">Søndag</span></td>
+            <td>11:00–13:00</td>
+            <td>Marek Bettman</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- JJ -->
+    <div id="tab-jj" class="tt-panel">
+      <table class="tt-table">
+        <thead>
+          <tr>
+            <th>Gruppe</th><th>Dag</th><th>Klokkeslett</th><th>Dojo</th><th>Trenere</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Durewall Jiu-Jitsu</td>
+            <td><span class="day-badge">Mandag</span><span class="day-badge">Onsdag</span></td>
+            <td>20:00–21:30</td><td>2</td>
+            <td>Hansen, Sandnes, Rikenberg, Johannessen m.fl.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRISER -->
+<section id="priser">
+  <div class="priser-inner">
+    <div class="section-label reveal">Bli Medlem</div>
+    <h2 class="reveal reveal-delay-1">Priser og<br>treningsavgifter.</h2>
+    <p class="lead reveal reveal-delay-2">Kontingent (kr 280/år) + treningsavgift per semester. Familierabatt tilgjengelig.</p>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <div class="price-category">Småbarn</div>
+        <div class="price-name">Knøttejudo</div>
+        <div class="price-who">3–6 år · 12 ganger per semester</div>
+        <div class="price-amount">
+          <span class="price-num">1300</span>
+          <span class="price-unit">kr/sem</span>
+        </div>
+        <div class="price-rabatt">Familierabatt: <strong>1000 kr</strong></div>
+        <div class="price-divider"></div>
+        <div class="price-note">Inkluderer forsikring. Betales per semester (jan–jun / aug–des).</div>
+      </div>
+      <div class="price-card reveal reveal-delay-1">
+        <div class="price-category">Barn</div>
+        <div class="price-name">Barn 6–12 år</div>
+        <div class="price-who">Fra det året du fyller 6 år</div>
+        <div class="price-amount">
+          <span class="price-num">1400</span>
+          <span class="price-unit">kr/sem</span>
+        </div>
+        <div class="price-rabatt">Familierabatt: <strong>1100 kr</strong></div>
+        <div class="price-divider"></div>
+        <div class="price-note">Judo, Jiu-Jitsu eller BJJ. Forsikring inkludert.</div>
+      </div>
+      <div class="price-card featured reveal reveal-delay-2">
+        <div class="price-featured-tag">Populær</div>
+        <div class="price-category">Ungdom & Voksen</div>
+        <div class="price-name">1 idrettsgren</div>
+        <div class="price-who">Fra det året du fyller 13 år</div>
+        <div class="price-amount">
+          <span class="price-num">1650</span>
+          <span class="price-unit">kr/sem</span>
+        </div>
+        <div class="price-rabatt">Familierabatt: <strong>1350 kr</strong></div>
+        <div class="price-divider"></div>
+        <div class="price-note">Én av: Judo, Jiu-Jitsu eller BJJ. Forsikring inkludert.</div>
+      </div>
+      <div class="price-card reveal reveal-delay-3">
+        <div class="price-category">Ungdom & Voksen</div>
+        <div class="price-name">2 idrettsgrener</div>
+        <div class="price-who">Fra det året du fyller 13 år</div>
+        <div class="price-amount">
+          <span class="price-num">2450</span>
+          <span class="price-unit">kr/sem</span>
+        </div>
+        <div class="price-rabatt">Familierabatt: <strong>2150 kr</strong></div>
+        <div class="price-divider"></div>
+        <div class="price-note">To av: Judo, Jiu-Jitsu eller BJJ. Forsikring inkludert.</div>
+      </div>
+      <div class="price-card reveal">
+        <div class="price-category">Kurs</div>
+        <div class="price-name">Intro Jiu-Jitsu</div>
+        <div class="price-who">Introduksjonskurs</div>
+        <div class="price-amount">
+          <span class="price-num">650</span>
+          <span class="price-unit">kr</span>
+        </div>
+        <div class="price-rabatt" style="color:transparent">—</div>
+        <div class="price-divider"></div>
+        <div class="price-note">Perfekt for nybegynnere. Ingen familierabatt for kurs.</div>
+      </div>
+      <div class="price-card reveal reveal-delay-1">
+        <div class="price-category">Satsing</div>
+        <div class="price-name">Satsingsgruppe</div>
+        <div class="price-who">Konkurranseutøvere</div>
+        <div class="price-amount">
+          <span class="price-num">2300</span>
+          <span class="price-unit">kr/sem</span>
+        </div>
+        <div class="price-rabatt">Familierabatt: <strong>2000 kr</strong></div>
+        <div class="price-divider"></div>
+        <div class="price-note">For utøvere i satsingsgruppene. Se mer info på siden vår.</div>
+      </div>
+    </div>
+    <div class="membership-box reveal">
+      <div>
+        <strong>Sliter du med å betale?</strong>
+        <p>Vi ønsker at alle skal ha mulighet til å trene hos oss, uavhengig av økonomi. Klubben kan søke på dine vegne til bydelen for å få dekket kostnader. Ta kontakt med <strong>May Linn Hystad</strong> på <a href="mailto:info@njjk.no" style="color:var(--red)">info@njjk.no</a> eller tlf <a href="tel:41440311" style="color:var(--red)">414 40 311</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="kontakt-inner">
+    <div>
+      <div class="section-label reveal">Kontakt & Finn oss</div>
+      <h2 class="reveal reveal-delay-1">Ta kontakt<br>med oss.</h2>
+      <div class="reveal reveal-delay-2">
+        <div class="kontakt-info-item">
+          <div class="kontakt-icon">📍</div>
+          <div>
+            <strong>Treningslokale</strong>
+            <p>Haugerud Skole<br>Tvetenveien 183, 0673 Oslo</p>
+          </div>
+        </div>
+        <div class="kontakt-info-item">
+          <div class="kontakt-icon">📧</div>
+          <div>
+            <strong>E-post</strong>
+            <a href="mailto:info@njjk.no">info@njjk.no</a>
+          </div>
+        </div>
+        <div class="kontakt-info-item">
+          <div class="kontakt-icon">📞</div>
+          <div>
+            <strong>Telefon</strong>
+            <a href="tel:41440311">414 40 311</a>
+          </div>
+        </div>
+        <div class="kontakt-info-item">
+          <div class="kontakt-icon">📮</div>
+          <div>
+            <strong>Postadresse</strong>
+            <p>c/o May Linn Hystad<br>Krokstien 8D, 0672 Oslo</p>
+          </div>
+        </div>
+      </div>
+      <div class="social-row reveal reveal-delay-3">
+        <a href="https://www.instagram.com/njjkoslo/" class="social-btn" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @njjkoslo
+        </a>
+        <a href="https://nettbuttikknjjk.idrettenonline.no/old/shop/index" class="social-btn" target="_blank">
+          🛍️ NJJK Shop
+        </a>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <a href="https://maps.google.com/?q=Tvetenveien+183,+Oslo" target="_blank" class="kontakt-map-placeholder">
+        <span>🗺️</span>
+        <p>Haugerud Skole<br>Tvetenveien 183, Oslo</p>
+        <p style="color:var(--red);font-size:12px;margin-top:4px">Åpne i Google Maps →</p>
+      </a>
+      <div class="bli-medlem-box" style="margin-top:20px">
+        <h3>Klar til å starte?</h3>
+        <p>Meld deg inn i dag og bli en del av Norges eldste judoklubb. Du kan prøvetre gratis før du bestemmer deg.</p>
+        <a href="https://www.njjk.no/old/register/apply/application" class="btn-white">Bli Medlem →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="nav-logo-mark">柔</div>
+        <div class="nav-logo-text">
+          <strong style="font-family:var(--font-display);font-size:15px;color:var(--white);letter-spacing:0.08em">NJJK</strong>
+          <span style="font-size:10px;color:var(--text-dim);letter-spacing:0.12em;text-transform:uppercase">Norsk Judo og Jiu-jitsu Klubb</span>
+        </div>
+      </div>
+      <p>Din andre familie siden 1960. Norges eldste og en av landets største judoklubber, basert på Haugerud i Oslo.</p>
+      <p style="margin-top:8px;font-size:12px;color:var(--text-dim)">Org.nr: 983 245 536</p>
+    </div>
+    <div class="footer-col">
+      <h4>Aktiviteter</h4>
+      <ul>
+        <li><a href="#aktiviteter">Judo</a></li>
+        <li><a href="#aktiviteter">Jiu-Jitsu</a></li>
+        <li><a href="#aktiviteter">Brasiliansk Jiu-Jitsu</a></li>
+        <li><a href="#aktiviteter">Selvforsvar – Kvinner</a></li>
+        <li><a href="#aktiviteter">Paraidrett</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informasjon</h4>
+      <ul>
+        <li><a href="#treningstider">Treningstider</a></li>
+        <li><a href="#priser">Priser</a></li>
+        <li><a href="https://www.njjk.no/next/p/53199/visjon-og-verdier">Visjon og verdier</a></li>
+        <li><a href="https://www.njjk.no/next/p/62012/rabatter-og-stotteordninger">Rabatter</a></li>
+        <li><a href="https://www.njjk.no/next/p/62032/klubbens-historie">Klubbens historie</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="mailto:info@njjk.no">info@njjk.no</a></li>
+        <li><a href="tel:41440311">414 40 311</a></li>
+        <li><a href="https://www.instagram.com/njjkoslo/">Instagram</a></li>
+        <li><a href="https://nettbuttikknjjk.idrettenonline.no/old/shop/index">Nettbutikk</a></li>
+        <li><a href="https://www.njjk.no/old/register/apply/application">Bli Medlem</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Norsk Judo og Jiu-jitsu Klubb. Haugerud, Oslo.</span>
+    <span style="color:var(--text-dim)">柔能制剛 — Mykt overvinner hardt</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Sticky nav shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').style.boxShadow =
+      window.scrollY > 20 ? '0 4px 32px rgba(0,0,0,0.5)' : 'none';
+  });
+
+  // Tab switcher
+  function showTab(name, btn) {
+    document.querySelectorAll('.tt-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tt-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Mobile menu placeholder
+  function toggleMenu() {
+    // Simple scroll to top to see nav for now
+    const links = document.querySelectorAll('.nav-links');
+    links.forEach(l => l.style.display = l.style.display === 'flex' ? 'none' : 'flex');
+  }
+</script>
+</body>
+</html>
